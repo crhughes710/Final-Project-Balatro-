@@ -13,4 +13,6 @@ add_executable(Balatro main.cpp
         BlueDeckPlayer.cpp
         BlueDeckPlayer.h
         BalatroGame.cpp
-        BalatroGame.h)
+        BalatroGame.h
+        Cards.h
+        Cards.cpp)
