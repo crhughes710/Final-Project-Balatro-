@@ -6,12 +6,13 @@ private:
     std::string m_suit;
     int m_rank;
 public:
-    Card();
+    /**
+     *
+     * @param suit Enter suit name (Heart, Club, Diamond, Spade)
+     * @param rank It's rank [2-14]
+     */
     Card(std::string suit, int rank);
-    
     int getRank() const;
     std::string getSuit() const;
-    int calculateChips();
-
 };
 #endif //BALATRO_CARDS_H
