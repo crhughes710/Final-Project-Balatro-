@@ -14,30 +14,15 @@ Cards::Cards(std::string suit, int rank)
 
 int Cards::calculateChips()
 {
-    return m_rank;
+
 }
 
-std::string Cards::getSuit()
+std::string Cards::getSuit() const
 {
     return m_suit;
 }
 
-int Cards::getRank()
-{
-    return m_rank;
-}
-
-int Cards::calculateChips()
-{
-    return m_rank;
-}
-
-std::string Cards::getSuit()
-{
-    return m_suit;
-}
-
-int Cards::getRank()
+int Cards::getRank() const
 {
     return m_rank;
 }
