@@ -8,7 +8,8 @@ class Round {
 private:
     std::vector<Card> m_hand;
     std::vector<Card> m_chosenCards;
-    char m_choice;
+    std::vector<int> m_chosenIndex;
+    int choice;
     int m_handSize;
     int m_playerPoints;
     int m_neededPoints;
@@ -20,7 +21,7 @@ public:
     Round(int,int,int,int,Deck&);
     void drawHand(Deck& deck);
     void startRound(Deck& deck);
-    void displayHand(std::vector<Card>);
+    void displayHand(std::vector<Card>&);
     void chooseCards();
 };
 

@@ -36,7 +36,3 @@ void BalatroGame::chooseDeck() {
     }
     std::cout << "\nYou have chosen the " << player->getName() << " Deck. Goodluck!" << std::endl; // This is an example of polymorphism
 }
-
-int roundStart(int ,int ,int,int) {
-
-}

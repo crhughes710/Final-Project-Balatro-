@@ -1,4 +1,3 @@
-#include <iostream>
 #include "BalatroGame.h"
 
 int main() {
