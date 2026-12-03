@@ -5,6 +5,7 @@
 #include <vector>
 #include "Round.h"
 #include "Card.h"
+
 class Scoring{
 private:
     int m_scoreThisHand;
