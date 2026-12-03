@@ -2,6 +2,8 @@
 #define BALATRO_BALATROGAME_H
 #include <memory>
 #include <vector>
+
+#include "Deck.h"
 #include "Player.h"
 
 
@@ -12,11 +14,12 @@ private:
     std::vector<int> m_anteScores;
     bool m_gameOver;
     bool m_win;
+    Deck m_deck;
     void displayRules();
     void chooseDeck();
     public:
     BalatroGame();
-    int roundStart(int,int,int); // (HandSize, PlayerHands, PlayerDiscards)
+    int roundStart(int,int,int,int); // (HandSize, PlayerHands, PlayerDiscards,ScoreNeeded)
 
 
 };

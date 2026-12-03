@@ -5,14 +5,20 @@
 #include "RedDeckPlayer.h"
 #include "GreenDeckPlayer.h"
 #include "BlueDeckPlayer.h"
+#include "Deck.h"
+#include "Round.h"
 
 
 BalatroGame::BalatroGame() {
+    displayRules();
     chooseDeck();
+    Deck m_deck;
+    Round(player->getHS(),player->getPH(),player->getPD(),600,m_deck);
+
 }
 
 void BalatroGame::displayRules() {
-    
+
 }
 
 void BalatroGame::chooseDeck() {
@@ -31,6 +37,6 @@ void BalatroGame::chooseDeck() {
     std::cout << "\nYou have chosen the " << player->getName() << " Deck. Goodluck!" << std::endl; // This is an example of polymorphism
 }
 
-int roundStart(int ,int ,int) {
+int roundStart(int ,int ,int,int) {
 
 }
