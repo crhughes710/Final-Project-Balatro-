@@ -19,4 +19,5 @@ add_executable(Balatro main.cpp
         Deck.cpp
         Deck.h
         Round.cpp
-        Round.h)
+        Round.h
+        Scoring.cpp)

@@ -42,7 +42,7 @@ int Scoring::calculateScoreThisHand(std::vector<Card> hand) {
         }
     }
     m_scoreThisHand = (m_chips + handValues) * m_mult;
-
+    std::cout << "Chips: " << m_chips + handValues <<"  Mult: " << m_mult << " = " << m_scoreThisHand << "\n\n";
     return m_scoreThisHand;
 }
 
@@ -68,7 +68,7 @@ std::string Scoring::evaluateHand(std::vector<Card> hand) {
     }
     std::sort(cardCounts.rbegin(), cardCounts.rend()); // Highest count first
 
-    bool isFlush = true; // Default the flush to true and if any card suit does not match, false
+    bool isFlush = (hand.size() == 5); // Default the flush to true and if any card suit does not match, false
     for (int i = 1; i < hand.size(); i++) {
         if (hand[i].getSuit() != hand[0].getSuit()) {
             isFlush = false;
@@ -76,10 +76,12 @@ std::string Scoring::evaluateHand(std::vector<Card> hand) {
     }
 
     bool isStraight = false;
-    if ((cardValues[4] - cardValues[0] == 4) && cardCounts.size() == 5) {
-        isStraight = true;
-    } else if (cardValues == std::vector<int>{2,3,4,5,14}) { // Manual check for A = 1
-        isStraight = true;
+    if (cardValues.size() == 5) {
+        if ((cardValues[4] - cardValues[0] == 4) && cardCounts.size() == 5) {
+            isStraight = true;
+        } else if (cardValues == std::vector<int>{2,3,4,5,14}) { // Manual check for A = 1
+            isStraight = true;
+        }
     }
 
     // Check from best to worst

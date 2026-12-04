@@ -3,7 +3,6 @@
 
 #include <string>
 #include <vector>
-#include "Round.h"
 #include "Card.h"
 
 class Scoring{
@@ -15,7 +14,6 @@ private:
 public:
     Scoring();
     int calculateScoreThisHand(std::vector<Card>);
-private:
     std::string evaluateHand(std::vector<Card>);
 };
 

@@ -13,6 +13,7 @@ BalatroGame::BalatroGame() {
     displayRules();
     chooseDeck();
     Deck m_deck;
+    std::cout << "Round 1"<< std::endl;
     Round(player->getHS(),player->getPH(),player->getPD(),600,m_deck);
 
 }
@@ -34,5 +35,5 @@ void BalatroGame::chooseDeck() {
     if (choice == 3) {
         player = std::make_unique<BlueDeckPlayer>();
     }
-    std::cout << "\nYou have chosen the " << player->getName() << " Deck. Goodluck!" << std::endl; // This is an example of polymorphism
+    std::cout << "\nYou have chosen the " << player->getName() << " Deck. Goodluck!\n" << std::endl; // This is an example of polymorphism
 }
