@@ -17,13 +17,14 @@ private:
     int m_tempPoints;
     int m_handsLeft;
     int m_discardsLeft;
+    int m_roundMoney;
     Deck m_deck;
     Scoring m_scoring;
 public:
-    Round(int,int,int,int,Deck&);
+    Round(int,int,int);
     void drawHand(Deck& deck);
     void displayStats();
-    void startRound(Deck& deck);
+    int startRound(Deck& deck, int);
     void displayHand(std::vector<Card>&);
     void chooseCards();
 };

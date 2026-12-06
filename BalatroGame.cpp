@@ -9,13 +9,18 @@
 #include "Round.h"
 
 
-BalatroGame::BalatroGame() {
+BalatroGame::BalatroGame(){
+    m_roundScores = {300,350,400,500,600,800};
+    m_roundIndex = 0;
     displayRules();
     chooseDeck();
-    Deck m_deck;
-    std::cout << "Round 1"<< std::endl;
-    Round(player->getHS(),player->getPH(),player->getPD(),600,m_deck);
-
+    m_money = player->getPM();
+    while (true) {
+        std::cout << "Round " << m_roundIndex + 1 << std::endl;
+        Round m_round(player->getHS(), player->getPH(), player->getPD());
+        m_round.startRound(m_deck, m_roundScores[m_roundIndex]);
+        m_roundIndex++;
+    }
 }
 
 void BalatroGame::displayRules() {
@@ -35,5 +40,10 @@ void BalatroGame::chooseDeck() {
     if (choice == 3) {
         player = std::make_unique<BlueDeckPlayer>();
     }
-    std::cout << "\nYou have chosen the " << player->getName() << " Deck. Goodluck!\n" << std::endl; // This is an example of polymorphism
+    std::cout << "\nYou have chosen the " << player->getName() << " Deck. Goodluck!" << std::endl; // This is an example of polymorphism
+    std::cout << "----------------------------------------------------------------------------" << std::endl;
+}
+
+void BalatroGame::calculateMoney() {
+
 }

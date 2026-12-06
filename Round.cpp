@@ -6,25 +6,28 @@
 #include "Card.h"
 
 
-Round::Round(int HS,int PH,int PD,int points, Deck& deck) {
+Round::Round(int HS,int PH,int PD) {
     m_handSize = HS;
     m_handsLeft = PH;
     m_discardsLeft = PD;
-    m_neededPoints = points;
     m_playerPoints = 0;
     m_tempPoints = 0;
     m_handType = " ";
-    deck.shufflePlayerDeck();
-    startRound(deck);
+    //deck.shufflePlayerDeck();
+    //startRound(deck);
 }
 
-void Round::startRound(Deck& deck) {
+int Round::startRound(Deck& deck,int points) {
+    m_neededPoints = points;
+    deck.shufflePlayerDeck();
+    std::cout << "\n";
     while (m_playerPoints < m_neededPoints && m_handsLeft > 0) {
         displayStats();
         drawHand(deck);
         displayHand(m_hand);
         chooseCards();
     }
+    return 3 + m_handsLeft;
 }
 
 void Round::drawHand(Deck& deck) {
@@ -92,7 +95,7 @@ void Round::chooseCards() {
                 continue;
             }
             if (std::find(m_chosenIndex.begin(), m_chosenIndex.end(), index) != m_chosenIndex.end()) {
-                std::cout << "You can only pick the same card once. Ignoring duplicate choices: " << choice << std::endl;
+                std::cout << "You can only pick the same card once. Ignoring duplicate choices: " << choice;
                 continue;
             }
             if (m_chosenIndex.size() >= 5) {
@@ -106,6 +109,7 @@ void Round::chooseCards() {
             std::cout << "No valid cards were selected.\n\n";
             continue;
         }
+        std::cout << "----------------------------------------------------------------------------" << std::endl;
         break;
     }
 
@@ -115,6 +119,7 @@ void Round::chooseCards() {
     }
     m_chosenIndex.clear();
 
+    displayStats();
     displayHand(m_chosenCards);
     m_handType = m_scoring.evaluateHand(std::vector(m_chosenCards));
     std::cout << m_handType << std::endl;
@@ -138,7 +143,7 @@ void Round::chooseCards() {
 
         if (choice == 2) {
             if (m_discardsLeft <= 0) {
-                std::cout << "You are out of discards. Please choose another option." << std::endl;
+                std::cout << "You are out of discards. Please choose another option." << "\n" << std::endl;
                 continue;
             }
             m_chosenCards.clear();
@@ -154,7 +159,8 @@ void Round::chooseCards() {
             break;
         }
     }
-    std::cout << std::endl;
+    std::cout << "----------------------------------------------------------------------------" << std::endl;
+    //std::cout << std::endl;
 }
 
 
