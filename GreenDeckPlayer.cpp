@@ -10,6 +10,6 @@ GreenDeckPlayer::GreenDeckPlayer() {
 }
 
 bool GreenDeckPlayer::applyInterest() {
-    std::cout << "Enjoy The Extra Money!" << std::endl;
+    //std::cout << "Enjoy The Extra Money!" << std::endl;
     return true;
 }

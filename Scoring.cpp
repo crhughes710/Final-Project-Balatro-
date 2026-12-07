@@ -42,7 +42,7 @@ int Scoring::calculateScoreThisHand(std::vector<Card> hand) {
         }
     }
     m_scoreThisHand = (m_chips + handValues) * m_mult;
-    std::cout << "Chips: " << m_chips + handValues <<"  Mult: " << m_mult << " = " << m_scoreThisHand << " Points" << "\n\n";
+    std::cout << "Chips: " << m_chips + handValues <<" * Mult: " << m_mult << " = " << m_scoreThisHand << " Points" << "\n\n";
     return m_scoreThisHand;
 }
 

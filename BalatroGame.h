@@ -9,19 +9,20 @@
 
 class BalatroGame {
 private:
-    int choice;
+    std::string choice;
     int m_money;
+    int m_roundIncome;
+    int m_interest;
     int m_roundIndex;
     std::unique_ptr<Player> player;
     std::vector<int> m_roundScores;
-    bool m_gameOver;
-    bool m_win;
     Deck m_deck;
     void displayRules();
     void chooseDeck();
     void calculateMoney();
     public:
     BalatroGame();
+    friend std::ostream& operator<<(std::ostream& os, const BalatroGame& game);
 
 
 };

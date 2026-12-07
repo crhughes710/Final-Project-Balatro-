@@ -23,11 +23,17 @@ int Round::startRound(Deck& deck,int points) {
     std::cout << "\n";
     while (m_playerPoints < m_neededPoints && m_handsLeft > 0) {
         displayStats();
+        std::cout << "Hand: ";
         drawHand(deck);
         displayHand(m_hand);
         chooseCards();
     }
-    return 3 + m_handsLeft;
+    if (m_playerPoints < m_neededPoints) {
+        return 0;
+    }
+    else {
+        return 3 + m_handsLeft;
+    }
 }
 
 void Round::drawHand(Deck& deck) {
@@ -38,7 +44,7 @@ void Round::drawHand(Deck& deck) {
 }
 
 void Round::displayStats() {
-    std::cout << "[Hands: " << m_handsLeft << "] [Discards: " << m_discardsLeft << "] [Remaining Points: " << m_neededPoints-m_playerPoints << "]" << std::endl;
+    std::cout << "[Hands: " << m_handsLeft << "] [Discards: " << m_discardsLeft << "] [Remaining Points: " << m_neededPoints-m_playerPoints << "]\n" << std::endl;
 }
 
 void Round::displayHand(std::vector<Card>& cards) {
@@ -120,6 +126,7 @@ void Round::chooseCards() {
     m_chosenIndex.clear();
 
     displayStats();
+    std::cout << "Chosen Hand: ";
     displayHand(m_chosenCards);
     m_handType = m_scoring.evaluateHand(std::vector(m_chosenCards));
     std::cout << m_handType << std::endl;
