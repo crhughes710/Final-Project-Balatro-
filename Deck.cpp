@@ -29,7 +29,3 @@ Card Deck::drawCard() {
     m_playerDeck.pop_back();
     return topCard;
 }
-
-std::vector<Card>& Deck::getPlayerDeck() {
-    return m_playerDeck;
-}

@@ -13,8 +13,6 @@ Round::Round(int HS,int PH,int PD) {
     m_playerPoints = 0;
     m_tempPoints = 0;
     m_handType = " ";
-    //deck.shufflePlayerDeck();
-    //startRound(deck);
 }
 
 int Round::startRound(Deck& deck,int points) {
@@ -69,7 +67,7 @@ void Round::displayHand(std::vector<Card>& cards) {
             std::cout << cards[i].getRank();
         }
         if (cards[i].getSuit() == "Heart") {
-            std::cout << "\u2665  "; // No library needed, it was already in C++
+            std::cout << "\u2665  "; // No library needed to implement suits, it was already in C++.
         }
         if (cards[i].getSuit() == "Club") {
             std::cout << "\u2663  ";
@@ -134,21 +132,16 @@ void Round::chooseCards() {
 
     while (true) {
         std:: cout << "Please choose: [1. Play Chosen Cards] [2.Discard Chosen Cards] [3.Return to Hand]" << std::endl;
-        std::cin >> choice;
+        std::cin >> actionChoice;
 
-        if (choice<1 || choice>3) {
-            std::cout << "Please choose a valid option." << std::endl;
-            continue;
-        }
-
-        if (choice == 1) {
+        if (actionChoice == "1") {
             m_chosenCards.clear();
             m_playerPoints = m_tempPoints + m_playerPoints;
             m_handsLeft --;
             break;
         }
 
-        if (choice == 2) {
+        if (actionChoice == "2") {
             if (m_discardsLeft <= 0) {
                 std::cout << "You are out of discards. Please choose another option." << "\n" << std::endl;
                 continue;
@@ -158,13 +151,18 @@ void Round::chooseCards() {
             break;
         }
 
-        if (choice == 3) {
+        if (actionChoice == "3") {
             for (const Card& card : m_chosenCards) {
                 m_hand.push_back(card);
             }
             m_chosenCards.clear();
             break;
         }
+
+        else {
+            std::cout << "Please choose a valid option." << std::endl;
+        }
+
     }
     std::cout << "----------------------------------------------------------------------------" << std::endl;
     //std::cout << std::endl;

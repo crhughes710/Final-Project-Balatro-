@@ -4,8 +4,6 @@
 #include <vector>
 #include "Deck.h"
 #include "Player.h"
-#include "Round.h"
-
 
 class BalatroGame {
 private:
@@ -20,11 +18,10 @@ private:
     void displayRules();
     void chooseDeck();
     void calculateMoney();
-    public:
+
+public:
     BalatroGame();
     friend std::ostream& operator<<(std::ostream& os, const BalatroGame& game);
-
-
 };
 
 

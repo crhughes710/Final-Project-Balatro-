@@ -10,6 +10,7 @@ private:
     std::vector<Card> m_chosenCards;
     std::vector<int> m_chosenIndex;
     std::string m_handType;
+    std::string actionChoice;
     int choice;
     int m_handSize;
     int m_playerPoints;
@@ -22,9 +23,10 @@ private:
     Scoring m_scoring;
 public:
     Round(int,int,int);
+    int startRound(Deck& deck, int);
+private:
     void drawHand(Deck& deck);
     void displayStats();
-    int startRound(Deck& deck, int);
     void displayHand(std::vector<Card>&);
     void chooseCards();
 };
