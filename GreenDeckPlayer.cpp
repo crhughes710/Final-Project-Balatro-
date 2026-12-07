@@ -10,6 +10,5 @@ GreenDeckPlayer::GreenDeckPlayer() {
 }
 
 bool GreenDeckPlayer::applyInterest() {
-    //std::cout << "Enjoy The Extra Money!" << std::endl;
-    return true;
+    return true; // This is the deck that accrues more interest.
 }

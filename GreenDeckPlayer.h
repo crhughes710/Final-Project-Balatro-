@@ -4,7 +4,6 @@
 
 
 class GreenDeckPlayer: public Player {
-protected:
 public:
     GreenDeckPlayer();
     bool applyInterest() override;
