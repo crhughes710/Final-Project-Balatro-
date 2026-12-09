@@ -19,14 +19,14 @@ int Round::startRound(Deck& deck,int points) {
     m_neededPoints = points;
     deck.shufflePlayerDeck();
     std::cout << "\n";
-    while (m_playerPoints < m_neededPoints && m_handsLeft > 0) {
+    while (m_playerPoints < m_neededPoints && m_handsLeft > 0) { // This is the main round loop that is ran until the round is over.
         displayStats();
         std::cout << "Hand: ";
         drawHand(deck);
         displayHand(m_hand);
         chooseCards();
     }
-    if (m_playerPoints < m_neededPoints) {
+    if (m_playerPoints < m_neededPoints) { // Returning Zero means that zero dollars are made because of a loss.
         return 0;
     }
     else {
@@ -35,7 +35,7 @@ int Round::startRound(Deck& deck,int points) {
 }
 
 void Round::drawHand(Deck& deck) {
-    while (m_hand.size() < m_handSize) {
+    while (m_hand.size() < m_handSize) { // A loop to draw cards to m_hand until it meats the players designated hand size.
         Card draw = deck.drawCard();
         m_hand.push_back(draw);
     }
@@ -46,8 +46,8 @@ void Round::displayStats() {
 }
 
 void Round::displayHand(std::vector<Card>& cards) {
-    std::sort(cards.begin(), cards.end(), [](Card& a, Card& b) {
-        return a.getRank() > b.getRank(); // Sorts ranking from highest to lowest
+    std::sort(cards.begin(), cards.end(), [](Card& a, Card& b) { // Sorts ranking from highest to lowest
+        return a.getRank() > b.getRank();
     });
     for (int i = 0; i < cards.size(); i++) {
         std::cout << "[" << i+1 << "] ";
@@ -85,7 +85,7 @@ void Round::displayHand(std::vector<Card>& cards) {
 
 void Round::chooseCards() {
     std::cin.ignore();
-    while (true) {
+    while (true) { // A loop meant handle any inputs that would be contrary to what is needed.
         std::cout << "Pick up to 5 cards to play (enter the cards number separated by spaces)" << std::endl;
         std::string line;
         std::getline(std::cin, line);
@@ -106,7 +106,7 @@ void Round::chooseCards() {
                 std::cout << "Can only play a max of 5 cards. Ignoring the extra inputs. " << std::endl;
                 break;
             }
-            m_chosenIndex.push_back(index);
+            m_chosenIndex.push_back(index); // These two pushes the information of the cards chosen to these variables to be sorted.
             m_chosenCards.push_back(m_hand[index]);
         }
         if (m_chosenCards.empty()) {
@@ -117,8 +117,8 @@ void Round::chooseCards() {
         break;
     }
 
-    std::sort(m_chosenIndex.rbegin(), m_chosenIndex.rend());
-    for (int idx : m_chosenIndex) {
+    std::sort(m_chosenIndex.rbegin(), m_chosenIndex.rend()); // This sorts the indices.
+    for (int idx : m_chosenIndex) { // Removes the cards from m_hand that were chosen.
         m_hand.erase(m_hand.begin() + idx);
     }
     m_chosenIndex.clear();
@@ -130,19 +130,17 @@ void Round::chooseCards() {
     std::cout << m_handType << std::endl;
     m_tempPoints = m_scoring.calculateScoreThisHand(std::vector(m_chosenCards));
 
-    while (true) {
+    while (true) { // While loop to once again catch any misinputs when choosing what to do with the chosen cards.
         std:: cout << "Please choose: [1. Play Chosen Cards] [2.Discard Chosen Cards] [3.Return to Hand]" << std::endl;
         std::cin >> actionChoice;
-
         if (actionChoice == "1") {
             m_chosenCards.clear();
             m_playerPoints = m_tempPoints + m_playerPoints;
             m_handsLeft --;
             break;
         }
-
         if (actionChoice == "2") {
-            if (m_discardsLeft <= 0) {
+            if (m_discardsLeft <= 0) { // In the event you choose to discard and your out of them, this catches it.
                 std::cout << "You are out of discards. Please choose another option." << "\n" << std::endl;
                 continue;
             }
@@ -150,7 +148,6 @@ void Round::chooseCards() {
             m_discardsLeft--;
             break;
         }
-
         if (actionChoice == "3") {
             for (const Card& card : m_chosenCards) {
                 m_hand.push_back(card);
@@ -158,41 +155,9 @@ void Round::chooseCards() {
             m_chosenCards.clear();
             break;
         }
-
         else {
             std::cout << "Please choose a valid option." << std::endl;
         }
-
     }
     std::cout << "----------------------------------------------------------------------------" << std::endl;
-    //std::cout << std::endl;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

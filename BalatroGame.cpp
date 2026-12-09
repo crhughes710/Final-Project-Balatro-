@@ -16,12 +16,12 @@ BalatroGame::BalatroGame(){
     displayRules();
     chooseDeck();
     m_money = player->getPM();
-    while (m_roundIncome != 0 && m_roundIndex < m_roundScores.size()) {
+    while (m_roundIncome != 0 && m_roundIndex < m_roundScores.size()) { // The game is looped here until a win or loss condition is met.
         std::cout << "Round " << m_roundIndex + 1 << std::endl;
-        Round m_round(player->getHS(), player->getPH(), player->getPD());
-        m_roundIncome = m_round.startRound(m_deck, m_roundScores[m_roundIndex]);
+        Round m_round(player->getHS(), player->getPH(), player->getPD()); // Constructs the Round class and inputs the decks chosen stats.
+        m_roundIncome = m_round.startRound(m_deck, m_roundScores[m_roundIndex]); // The startRound() returns the roundIncome to be then calculated here.
         m_roundIndex++;
-        if (m_roundIncome != 0) {
+        if (m_roundIncome != 0) { // Chose to loop the roundIncome not being zero because the only reason it would be zero was if the player lost the round.
             calculateMoney();
             std::cout << *this << std::endl; // Operation Overload
         }
@@ -34,14 +34,6 @@ BalatroGame::BalatroGame(){
     std::cout << "Congratulations! You have beat Balatro Jr with a final return of $" << m_money << std::endl;
 }
 
-std::ostream& operator<<(std::ostream& os, const BalatroGame& game) {
-    os << "+ Round Income: $" << 3 << "\n"
-       << "+ Interest: $" << game.m_interest << "\n"
-       << "+ Hands Remaining: $" << game.m_roundIncome - 3 << "\n"
-       << "= Total Money: $" << game.m_money << "\n"
-       << "----------------------------------------------------------------------------";
-    return os;
-}
 
 void BalatroGame::displayRules() {
     std::cout << "----------------------------------------------------------------------------\n"
@@ -70,7 +62,7 @@ void BalatroGame::displayRules() {
 
 
 void BalatroGame::chooseDeck() {
-    choice = "0";
+    choice = "0"; //Choice uses strings as it was simplest way to have an else clause if there was a misinput.
     while (choice != "1" && choice != "2" && choice!= "3") {
         std::cout << "Please choose a deck.\n\n1.Red Deck: +1 Hand to play.\n2.Green Deck: Generates more money per round.\n3.Blue Deck: +1 Discards and +5 Starting Money." << std::endl;
         std::cout << "\n(Please input the decks number)\n";
@@ -93,13 +85,22 @@ void BalatroGame::chooseDeck() {
     }
 }
 
-void BalatroGame::calculateMoney() {
+void BalatroGame::calculateMoney() { // End of round calculation
     m_interest = 0;
-    if (player->applyInterest() == true) {
+    if (player->applyInterest() == true) { // This is only a condition that would be true if the green deck was in play.
         m_interest = (m_money / 5) * 2;
     }
-    if (player->applyInterest() == false) {
+    if (player->applyInterest() == false) { // Every other deck
         m_interest = (m_money / 5);
     }
     m_money = m_money + m_interest + m_roundIncome;
+}
+
+std::ostream& operator<<(std::ostream& os, const BalatroGame& game) { // The << operator is being overloaded. The end of round income display.
+    os << "+ Round Income: $" << 3 << "\n"
+       << "+ Interest: $" << game.m_interest << "\n"
+       << "+ Hands Remaining: $" << game.m_roundIncome - 3 << "\n"
+       << "= Total Money: $" << game.m_money << "\n"
+       << "----------------------------------------------------------------------------";
+    return os;
 }
